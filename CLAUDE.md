@@ -214,9 +214,6 @@ engine → change `twin_core.py` → rebuild in order `build_twin_html_fem.py` �
 - [ ] Feature gap: annulus/hollow-disc geometry. 3 real discs sit in
       `plate_library_annulus_TODO` (r_out=55/r_in=27.5mm) but the solvers only mesh solid
       discs from r=0 — not wired in yet.
-- [ ] Docs: `docs/REPORT_WHY_CUSTOM_CODE_DE.md` (German) is out of sync with
-      `REPORT_WHY_CUSTOM_CODE.md` — commit 19e4161 added a "section 2.5" to the EN
-      version only. Either port it or drop it.
 
 ## Conventions
 - SI units; geometry entered in mm in params.yaml (code converts to m).

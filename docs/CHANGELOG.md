@@ -1438,7 +1438,7 @@ two nearly-equal numbers around the 2.5 V bias and loses precision at low curren
 
 **(3) The firmware is now a current logger, and nothing else.** The rig has no
 temperature sensor and will not get one: current is the twin's INPUT, temperature
-is the model's OUTPUT (user, 2026-08-31 — "đừng code những dòng code vô nghĩa").
+is the model's OUTPUT (user, 2026-08-31 — "don't write meaningless lines of code").
 All MAX31855 code is gone, including the `ENABLE_THERMOCOUPLES` switch briefly
 added earlier in this same session — a compile-time toggle for hardware that does
 not exist is dead weight, and git history holds the two-thermocouple version if

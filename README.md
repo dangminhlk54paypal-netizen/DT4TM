@@ -116,9 +116,7 @@ levitation_height_team28.csv    # Table I from the PDF (levitation height, valid
 mock_sensor_data.csv            # synthetic sensor log for testing data_io.py
 docs/               # LIVING docs: physics.md, ARCHITECTURE.md, CHANGELOG.md, HANDOFF.md,
                     #   SENSOR_PLAN.md, QUICK_START_FOR_AGENTS.md, math_formulation.md,
-                    #   REPORT_WHY_CUSTOM_CODE{,_DE}.md, METHODS_SUMMARY.md, WEBAR_GUIDE.md
-docs/DT4TM_report/  # project report (faculty IEEE template, .tex + .bib) for ShareLaTeX
-docs/DT4TM_presentation/  # German slides (.pptx) + talk script and defense Q&A
+                    #   WEBAR_GUIDE.md
 docs/archive/       # COMPLETED plans + bug registers, named YYYY-MM-DD_TOPIC.md.
                     #   Historical record only — see docs/archive/README.md for the index.
 outputs/            # generated PNG/GLB/OBJ/HTML (gitignored except digital_twin_fem.html,

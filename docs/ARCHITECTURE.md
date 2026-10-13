@@ -65,7 +65,6 @@ DT4TM/
 │   ├── SENSOR_PLAN.md           ← Hardware shopping list + sensor architecture
 │   ├── QUICK_START_FOR_AGENTS.md ← Onboarding brief for a fresh agent/teammate
 │   ├── math_formulation.md      ← Standalone maths write-up (for report/thesis)
-│   ├── REPORT_WHY_CUSTOM_CODE{,_DE}.md ← "why not FEMM/COMSOL" report (EN + DE)
 │   └── archive/                 ← COMPLETED one-off plans + bug registers, date-prefixed.
 │                                   Historical record only — never the source of truth for
 │                                   current behaviour (that is params.yaml + CLAUDE.md).
