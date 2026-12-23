@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DT4TM: a digital twin you can click</title>
+<meta name="description" content="A levitating aluminium disc, and a digital twin that computes how hot it gets.">
+<meta name="theme-color" content="#F6E8DA">
+<script>
+  // Before first paint, so the page never flashes the wrong theme.
+  let saved = null;
+  try { saved = localStorage.getItem('dt4tm-theme'); } catch (e) { /* storage blocked: follow the system */ }
+  document.documentElement.dataset.theme =
+    saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg:#F6E8DA; --surface:#FCF4EA; --line:#E3CFBC; --text:#2E231D; --text-2:#5E4B3F;
+    --accent:#CF5F39; --accent-strong:#A8492A; --on-accent:#F6E8DA;
+    --butter:#F8DFA8;
+    --shadow:0 1px 2px rgb(120 80 50 / .06), 0 10px 28px -14px rgb(120 80 50 / .28);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg:#1A1512; --surface:#261F1A; --line:#43382F; --text:#F3E8DC; --text-2:#CDBBA8;
+    --accent:#E3784F; --accent-strong:#E3784F; --on-accent:#1A1512;
+    --butter:#4A3D22;
+    --shadow:0 1px 2px rgb(0 0 0 / .2), 0 12px 28px -14px rgb(0 0 0 / .6);
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.6;
+         font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:1040px; margin:0 auto; padding:24px 20px 56px; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; }
+  header strong { font-size:18px; }
+  h1 { font-size:clamp(30px,4.6vw,44px); line-height:1.15; letter-spacing:-.02em; margin:0 0 14px; font-weight:600; text-wrap:balance; }
+  h2 { font-size:20px; margin:0 0 6px; font-weight:600; }
+  p { margin:0 0 14px; color:var(--text-2); }
+  a { color:var(--accent-strong); }
+  .hero { display:grid; grid-template-columns:1fr 1.15fr; gap:32px; align-items:center; margin-bottom:40px; }
+  .hero img { width:100%; height:auto; border-radius:24px; box-shadow:var(--shadow); display:block; }
+  .btn { display:inline-block; border:0; border-radius:999px; padding:12px 22px; font:inherit; font-weight:600;
+         text-decoration:none; cursor:pointer; box-shadow:var(--shadow);
+         background:var(--surface); color:var(--text); transition:transform .15s; }
+  .card .btn { box-shadow:inset 0 0 0 1.5px var(--accent-strong); }
+  .btn.primary { background:var(--accent-strong); color:var(--on-accent); }
+  .btn:hover { transform:translateY(-2px); }
+  .btn:focus-visible, a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .card { background:var(--surface); border-radius:24px; box-shadow:var(--shadow); padding:24px; }
+  .card.note { background:var(--butter); box-shadow:none; grid-column:1/-1; }
+  .card.note p { color:var(--text); margin:0; }
+  footer { margin-top:32px; font-size:14px; }
+  @media (max-width:760px) { .hero, .cards { grid-template-columns:1fr; } .hero { gap:22px; } }
+  @media (prefers-reduced-motion:reduce) { .btn { transition:none; } .btn:hover { transform:none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <strong>DT4TM</strong>
+    <button class="btn" id="theme" type="button">Dark</button>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Turn the current up. Watch a floating disc get hot.</h1>
+      <p>Two coils hold an aluminium disc in the air, and the same current heats it.
+         This twin computes the temperature of every part, live, in your browser.</p>
+      <a class="btn primary" href="app/digital_twin_fem.html">Start the twin</a>
+    </div>
+    <a href="app/digital_twin_fem.html"><img src="docs/img/twin.jpg" width="1280" height="800"
+       alt="The digital twin: a 3D cutaway of the levitator, coloured by temperature"></a>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <h2>See it on the real device</h2>
+      <p>Point a phone at the rig and the heat and the magnetic field appear on top of it.
+         The phone must open the page over https. On a laptop it opens as a 3D preview.</p>
+      <div class="row">
+        <a class="btn" href="app/ar_twin_en.html">AR in English</a>
+        <a class="btn" href="app/ar_twin.html">AR auf Deutsch</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Print the markers first</h2>
+      <p>The camera finds the rig by two printed boards: one on the disc, one on the table.
+         Print both pages at 100 %.</p>
+      <a class="btn" href="app/ar_marker.pdf">Marker PDF, 2 pages</a>
+    </div>
+    <div class="card note">
+      <p><strong>How far to trust it.</strong> The heating physics is checked for energy balance.
+         The coil temperatures are a lower limit taken from one infrared session, and the
+         predicted floating height is about twice what we see on the rig.</p>
+    </div>
+  </section>
+
+  <footer><p>The pages load their 3D library from the internet, so stay online.
+    The story, the code and the open questions are in the <a href="https://github.com/dangminhlk54paypal-netizen/DT4TM#readme">README</a>.</p></footer>
+</main>
+<script>
+  const root = document.documentElement, btn = document.getElementById('theme');
+  const paint = () => {
+    const dark = root.dataset.theme === 'dark';
+    btn.textContent = dark ? 'Light' : 'Dark';
+    btn.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#1A1512' : '#F6E8DA';
+  };
+  btn.onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('dt4tm-theme', root.dataset.theme); } catch (e) { /* not remembered */ }
+    paint();
+  };
+  paint();
+</script>
+</body>
+</html>

@@ -1,19 +1,19 @@
 """extensions/digital_twin_pyvista.py — Real-time PyVista 3D digital twin (level C).
 
-OPTIONAL EXTENSION. Lives in extensions/ (not the flat repo root) because its
+OPTIONAL EXTENSION. Lives in extensions/ (not src/) because its
 pyvista/vtk dependency is ~400MB and nothing else in the project imports it —
 the core pipeline runs fine with it absent. See extensions/README.md.
 
 Exists ALONGSIDE (not instead of) the two other twins:
   digital_twin.py            matplotlib, 2D heatmap, disc only
-  outputs/digital_twin_fem.html   three.js, full 3D, the reference "level C" build
+  app/digital_twin_fem.html   three.js, full 3D, the reference "level C" build
 
 Physics: twin_core.TwinState (SSOT integrator, pinned bit-for-bit against the
 baked JS engine by xval_twin.py) via twin_model's coefficient/plate bridges.
 Geometry: reuses build_twin_html_fem.py's procedural mesh builders VERBATIM
 (build_octagonal_base/frame, build_solid_core, revolve_ring, build_disc_mesh,
 compute_em_field_lines, compute_eddy_field) — geometry is NOT reimplemented
-here. See docs/archive/2026-07-28_PYVISTA_TWIN_PLAN.md for the full architecture and
+here. See docs/HISTORY.md for the full architecture and
 the reasoning behind every non-obvious choice below.
 
 Coordinate system: Z-up, millimetres — the SAME frame build_twin_html_fem.py
@@ -42,13 +42,13 @@ from pathlib import Path
 import numpy as np
 
 # This script lives in extensions/, but every module it imports (twin_core,
-# twin_model, build_twin_html_fem, config) stays FLAT in the repo root per
+# twin_model, build_twin_html_fem, config) lives in src/ per
 # CLAUDE.md's layout rule — so put the ROOT on sys.path, not this folder.
 # Those modules then self-locate params.yaml/outputs/ via their own __file__,
 # which is why nothing else here needs a path fix. Every future extensions/
 # script must repeat this line verbatim (see extensions/README.md).
 REPO_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(REPO_ROOT))
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 try:
     import pyvista as pv
@@ -60,7 +60,7 @@ except ImportError:
 # compute_em_field_lines() (called from solve_plate_variant(), used by the
 # worker-thread plate rebuild below) — matplotlib.use() is not thread-safe, so
 # it must be called explicitly, once, HERE on the main thread before any
-# worker thread can race it (docs/archive/2026-07-28_PYVISTA_TWIN_PLAN.md WP-PLATE
+# worker thread can race it (docs/HISTORY.md WP-PLATE
 # note). Harmless: this script never opens an interactive matplotlib window.
 import matplotlib
 matplotlib.use("Agg")
@@ -516,7 +516,7 @@ class TwinPyVista:
         # Registered BEFORE show(): add_timer_event owns the event loop from
         # here on. show(interactive_update=True)+update() is the WRONG
         # pattern (it fights VTK's own Cocoa run loop on macOS and starves
-        # it) — see docs/archive/2026-07-28_PYVISTA_TWIN_PLAN.md WP-LOOP.
+        # it) — see docs/HISTORY.md WP-LOOP.
         pl.add_timer_event(max_steps=2**31 - 1, duration=33, callback=self._on_timer)
         pl.show()
 

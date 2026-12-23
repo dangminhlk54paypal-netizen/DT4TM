@@ -16,14 +16,14 @@
  * Lines starting with '#' are diagnostics and are skipped by data_io.py.
  *
  * Wiring (UNO R3/R4 pin-compatible):
- *   ACS712-20A OUT       -> A5   (+ 0.1uF ceramic cap OUT->GND at the Arduino
- *                                  end, for noise filtering — see BOM)
+ *   ACS712-20A OUT       -> A5   (no 0.1uF cap here: the chip allows at most
+ *                                  10 nF at OUT; the RMS window does the smoothing)
  *   ACS712-20A VCC       -> 5V
  *   ACS712-20A GND       -> GND
  *   ACS712-20A IP+ / IP- -> in SERIES with one coil-supply conductor
- *                           (190-270V AC mains side)
+ *                           (up to 240V AC mains side)
  *
- * !! SAFETY !! The coil circuit carries 190-270V AC mains. IP+/IP- are
+ * !! SAFETY !! The coil circuit carries up to 240V AC mains. IP+/IP- are
  * galvanically isolated (Hall effect, ~2.1kV) from OUT/VCC/GND — never bridge
  * the two sides, never touch IP+/IP- while the Variac is on. Always set the
  * Variac dial to 0 before making or changing any IP+/IP- wiring.
@@ -54,7 +54,7 @@
 // A fixed sample count instead ties accuracy to the board's ADC speed: 1000
 // samples span 5.6 mains cycles on the AVR's ~112us analogRead() but only ~1.25
 // on the R4's faster ADC, which biases the result by a phase-dependent several
-// percent (see docs/CHANGELOG.md, WP-ACS). Bounding by time is correct on any
+// percent (see docs/HISTORY.md, WP-ACS). Bounding by time is correct on any
 // board, whatever its ADC speed.
 #define MAINS_FREQ_HZ 50.0
 #define I_WINDOW_CYCLES 5    // 5 cycles @ 50Hz = exactly 100 ms
@@ -98,7 +98,7 @@ void setup() {
   delay(500);                     // let the sensor board settle
 
   // Startup diagnostics. The DC bias is the useful one: a correctly wired and
-  // powered ACS712 sits near Vcc/2 (~2.5V). A floating A0 (sensor not connected)
+  // powered ACS712 sits near Vcc/2 (~2.5V). A floating A5 (sensor not connected)
   // drifts far from that, so this line tells you the sensor is really there
   // before you trust any current reading.
   uint32_t n = 0;

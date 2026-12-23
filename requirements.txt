@@ -1,25 +1,16 @@
-# Core (Phase 1-2) - enough to run the thermal solver + ROM
+# Only needed to CHANGE the twin. To use it, open index.html.
 numpy>=1.24
 scipy>=1.10
 pyyaml>=6.0
 matplotlib>=3.7
 
-# 3D visualisation + AR export (Phase 4-5)
-trimesh>=4.0          # GLB export (phase 4) — pip install trimesh
-qrcode>=7.4           # phase 5 QR code — gen_qr.py
-reportlab>=4.0        # gen_ar_marker.py: vector PDF of the AprilTag board
-pillow>=10.0          # gen_ar_marker.py: PNG preview (also pulled in by qrcode)
+trimesh>=4.0          # reads the 3D bodies (build_ar_twin.py), exports GLB (visualize.py)
+playwright>=1.40      # compares the web pages with Python; then: playwright install chromium
+pyserial>=3.5         # Arduino over USB
+qrcode>=7.4           # gen_qr.py, serve_ar.py
+reportlab>=4.0        # printable markers
+pillow>=10.0          # marker previews
 
-# PyVista desktop 3D twin (extensions/digital_twin_pyvista.py) — OPTIONAL, ~400MB (VTK).
-# NOT required for the solvers, digital_twin.py (matplotlib), or
-# build_twin_html_fem.py (three.js/HTML) — those all work without this block.
-# Deliberately left commented out: see extensions/README.md.
-# Version floor: 0.45 needs PolyData.from_regular_faces (0.44+) and
-# interaction_event (0.38+ rename of event_type). VTK capped <9.7 to match
-# the pyvista range tested in docs/archive/2026-07-28_PYVISTA_TWIN_PLAN.md.
-# pip install "pyvista>=0.45" "vtk>=9.3,<9.7"
-# pyvista>=0.45
-# vtk>=9.3,<9.7
-
-# Sensor data I/O (Phase 7-8) — data_io.py
-pyserial>=3.5         # Arduino serial bridge; not needed for --port mock
+# Optional:
+# pip install pyngrok                               serve_ar.py --tunnel
+# pip install "pyvista>=0.45" "vtk>=9.3,<9.7"       extensions/digital_twin_pyvista.py
